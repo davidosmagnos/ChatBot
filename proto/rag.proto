@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package rag;
+
+// The only gateway to Postgres. Called by the BFF.
+service RagData {
+  rpc CreateDocument (CreateDocumentRequest) returns (Document);
+  rpc UpdateDocumentStatus (UpdateDocumentStatusRequest) returns (Document);
+  rpc ListDocuments (Empty) returns (DocumentList);
+  rpc DeleteDocument (IdRequest) returns (Document); // returns the deleted row so the caller can clean up its file
+
+  rpc InsertChunks (InsertChunksRequest) returns (InsertChunksResponse);
+  rpc SearchChunks (SearchChunksRequest) returns (SearchChunksResponse);
+  rpc GetChunksInRange (ChunksInRangeRequest) returns (SearchChunksResponse); // same document, overlapping time
+
+  rpc CreateConversation (CreateConversationRequest) returns (Conversation);
+  rpc ListConversations (Empty) returns (ConversationList);
+  rpc AppendMessage (AppendMessageRequest) returns (Message);
+  rpc GetMessages (IdRequest) returns (MessageList);
+}
+
+message Empty {}
+message IdRequest { string id = 1; }
+
+// ---- documents ----
+message Document {
+  string id = 1;
+  string filename = 2;
+  string mime = 3;
+  string modality = 4;     // text | image | audio | video
+  string storage_path = 5;
+  string status = 6;       // pending | ready | failed
+  string error = 7;
+  string created_at = 8;   // ISO-8601
+}
+message CreateDocumentRequest {
+  string filename = 1;
+  string mime = 2;
+  string modality = 3;
+  string storage_path = 4;
+}
+message UpdateDocumentStatusRequest {
+  string id = 1;
+  string status = 2;
+  string error = 3;
+}
+message DocumentList { repeated Document documents = 1; }
+
+// ---- chunks / vectors ----
+message ChunkInput {
+  string kind = 1;               // text | image
+  optional string content = 2;   // chunk text, transcript window, or image caption
+  optional string media_path = 3;
+  optional int32 start_ms = 4;
+  optional int32 end_ms = 5;
+  repeated float embedding = 6;  // 1024 floats from bge-m3 (text, or an image's caption)
+  repeated float clip_embedding = 7; // 512 floats from CLIP (images only); empty = none
+}
+message InsertChunksRequest {
+  string document_id = 1;
+  repeated ChunkInput chunks = 2;
+}
+message InsertChunksResponse { int32 inserted = 1; }
+
+message SearchChunksRequest {
+  repeated float embedding = 1;  // query vector
+  int32 top_k = 2;
+  repeated string kinds = 3;     // optional filter, empty = all
+  string space = 4;              // "text" (default: bge-m3, 1024-d) | "clip" (512-d, image chunks only)
+  repeated string document_ids = 5; // optional scope: only search these documents, empty = all
+}
+message ScoredChunk {
+  string id = 1;
+  string document_id = 2;
+  string filename = 3;
+  string kind = 4;
+  optional string content = 5;
+  optional string media_path = 6;
+  optional int32 start_ms = 7;
+  optional int32 end_ms = 8;
+  double distance = 9;           // cosine distance: 0 = same direction, 2 = opposite
+  string document_path = 10;     // the source file (for video frames: the video, not the frame JPEG)
+  string modality = 11;          // text | image | audio | video (of the whole document)
+}
+message SearchChunksResponse { repeated ScoredChunk chunks = 1; }
+
+// Timed chunks (audio/video) of one document that overlap [start_ms, end_ms). distance is always 0.
+message ChunksInRangeRequest {
+  string document_id = 1;
+  int32 start_ms = 2;
+  int32 end_ms = 3;
+}
+
+// ---- conversations ----
+message Conversation {
+  string id = 1;
+  string title = 2;
+  string created_at = 3;
+}
+message CreateConversationRequest { string title = 1; }
+message ConversationList { repeated Conversation conversations = 1; }
+
+message Message {
+  string id = 1;
+  string conversation_id = 2;
+  string role = 3;               // user | assistant
+  string content = 4;
+  string attachments_json = 5;   // JSON kept as string over the wire
+  string citations_json = 6;
+  string created_at = 7;
+}
+message AppendMessageRequest {
+  string conversation_id = 1;
+  string role = 2;
+  string content = 3;
+  string attachments_json = 4;
+  string citations_json = 5;
+}
+message MessageList { repeated Message messages = 1; }

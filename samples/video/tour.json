@@ -1,0 +1,38 @@
+[
+  {
+    "image": "sunflower",
+    "text": "Welcome to the Nimbus spring campaign. Our new seasonal drink is the honey lavender latte, launching on March third.",
+    "start_ms": 0,
+    "end_ms": 7933
+  },
+  {
+    "image": "turntable",
+    "text": "Every Thursday, the Harrow Lane store hosts a vinyl listening night, from six to nine in the evening.",
+    "start_ms": 7933,
+    "end_ms": 14915
+  },
+  {
+    "image": "penguin",
+    "text": "Our winter mascot, Pip, returns next year for the cold brew promotion.",
+    "start_ms": 14915,
+    "end_ms": 20713
+  },
+  {
+    "image": "piano",
+    "text": "Live piano music comes back to the riverside store on Saturday mornings.",
+    "start_ms": 20713,
+    "end_ms": 26128
+  },
+  {
+    "image": "target",
+    "text": "This quarter, our goal is to grow Cloud Card sign-ups by fifteen percent.",
+    "start_ms": 26128,
+    "end_ms": 31818
+  },
+  {
+    "image": "zebra",
+    "text": "Thanks for watching, and see you at the counter.",
+    "start_ms": 31818,
+    "end_ms": 35771
+  }
+]

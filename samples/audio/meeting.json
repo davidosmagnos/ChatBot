@@ -1,0 +1,62 @@
+[
+  {
+    "speaker": "Priya",
+    "text": "Good morning everyone, and welcome to the Nimbus Coffee staff meeting for November. I'm Priya Raman.",
+    "start_ms": 0,
+    "end_ms": 6807
+  },
+  {
+    "speaker": "Priya",
+    "text": "First, some good news. The Harrow Lane store won the city's best flat white award last week.",
+    "start_ms": 7507,
+    "end_ms": 13912
+  },
+  {
+    "speaker": "Marco",
+    "text": "Thanks Priya. On supplies: our oat milk supplier Fieldline is raising prices by eight percent starting in January.",
+    "start_ms": 14612,
+    "end_ms": 21942
+  },
+  {
+    "speaker": "Marco",
+    "text": "So we will test a new supplier called Greenfold Oats at the airport kiosk for two weeks in December.",
+    "start_ms": 22642,
+    "end_ms": 28400
+  },
+  {
+    "speaker": "Priya",
+    "text": "Next, the holiday menu. The gingerbread latte comes back on December first, and the peppermint mocha is retired this year.",
+    "start_ms": 29100,
+    "end_ms": 37504
+  },
+  {
+    "speaker": "Aisha",
+    "text": "A reminder that the new espresso machine for the riverside store arrives on December ninth.",
+    "start_ms": 38204,
+    "end_ms": 42537
+  },
+  {
+    "speaker": "Aisha",
+    "text": "Training sessions are on the tenth and the eleventh, at three in the afternoon. Please sign up for one session in the ShiftBoard app.",
+    "start_ms": 43237,
+    "end_ms": 50030
+  },
+  {
+    "speaker": "Priya",
+    "text": "We are also hiring two baristas for the airport kiosk. The referral bonus is one hundred and fifty dollars if your referral stays three months.",
+    "start_ms": 50730,
+    "end_ms": 60002
+  },
+  {
+    "speaker": "Marco",
+    "text": "One more thing: the staff holiday party is on December nineteenth at the Harrow Lane store, starting at seven in the evening.",
+    "start_ms": 60702,
+    "end_ms": 68041
+  },
+  {
+    "speaker": "Priya",
+    "text": "That's all for today. Thanks everyone, and see you next month.",
+    "start_ms": 68741,
+    "end_ms": 73469
+  }
+]

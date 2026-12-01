@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+__pycache__/
+.venv/
+.DS_Store
+storage/*
+!storage/.gitkeep
+
+# Apple account pictures converted for local testing (not ours to redistribute)
+samples/images/
+# contains the Apple pictures above
+samples/video/tour.mp4

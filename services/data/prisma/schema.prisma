@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Modality {
+  text
+  image
+  audio
+  video
+}
+
+enum DocStatus {
+  pending
+  ready
+  failed
+}
+
+enum ChunkKind {
+  text
+  image
+}
+
+model Document {
+  id          String    @id @default(uuid()) @db.Uuid
+  filename    String
+  mime        String
+  modality    Modality
+  storagePath String    @map("storage_path")
+  status      DocStatus @default(pending)
+  error       String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  chunks      Chunk[]
+
+  @@map("documents")
+}
+
+model Chunk {
+  id         String    @id @default(uuid()) @db.Uuid
+  documentId String    @map("document_id") @db.Uuid
+  document   Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  kind       ChunkKind
+  content    String?
+  mediaPath  String?   @map("media_path")
+  startMs    Int?      @map("start_ms")
+  endMs      Int?      @map("end_ms")
+  // Prisma has no vector type: read/write these columns with raw SQL only.
+  embedding     Unsupported("vector(1024)")? // bge-m3: text chunks and image captions
+  clipEmbedding Unsupported("vector(512)")?  @map("clip_embedding") // CLIP: image pixels only (a different space)
+
+  @@index([documentId])
+  @@map("chunks")
+}
+
+model Conversation {
+  id        String    @id @default(uuid()) @db.Uuid
+  title     String
+  createdAt DateTime  @default(now()) @map("created_at")
+  messages  Message[]
+
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(uuid()) @db.Uuid
+  conversationId String       @map("conversation_id") @db.Uuid
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String
+  content        String
+  attachments    Json?
+  citations      Json?
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  @@index([conversationId])
+  @@map("messages")
+}
